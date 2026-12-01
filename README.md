@@ -25,6 +25,7 @@ You need about 15 minutes and a Google account. No coding.
 2. Delete everything in the editor (`function myFunction() {}`).
 3. Open [`apps-script/Code.gs`](apps-script/Code.gs) in this repo, copy all of it, and paste it into the editor.
 4. Click the **Save** icon (or Cmd/Ctrl + S).
+5. In the function menu next to **Run** (top bar), pick **setup** and click **Run**. Google asks for permission to use Drive (for respondents' photos): choose your account → **Advanced** → **Go to (project name)** → **Allow**. This creates the folder **ASTRAD Agency Outlook 2027 – Photos** next to the Sheet.
 
 ### 3. Publish the script as a web app
 
@@ -98,10 +99,11 @@ Tips:
 - **Spam:** a hidden field (`company_fax`) that people can't see. If it's filled, the page shows the thank-you screen but sends nothing, and the script ignores it too.
 - **Sending:** the page can't read Google's reply (that's how this no-CORS setup works), so it shows the thank-you screen once the request has gone out. A copy of the submission is kept under `astrad_outlook_last_submission` in the browser until then.
 - **Columns:** the script puts each answer in the column whose header (row 1) matches its key. You can reorder, hide or add columns in the Sheet without touching the script; just keep the header names unchanged.
+- **Photos:** if someone picks "Name, title, agency and photo", an optional photo upload appears. The page shrinks the photo to at most 1200 px and converts it to JPEG before sending (usually 100–400 KB). The script saves it in the Drive folder **ASTRAD Agency Outlook 2027 – Photos** (private, like the Sheet) and puts the link in the `photo_url` column. If saving fails, that cell says `upload failed: …` and the rest of the answers are still saved.
 - **Formula safety:** answers that start with `=`, `+`, `-` or `@` get a leading apostrophe in the Sheet so they're stored as text, not run as formulas.
 
 ## Sheet columns
 
-`timestamp, ref, name, title, agency, country, email, quote_permission, consent, q1_ctv, q1_display, q1_dooh, q1_audio, q1_video, q1_linkedin, q1_other_social, q1_search, q1_ai_ads, q2_biggest_shift, q3_overrated, q4_testing, q5_ai, q6_client_asks, q7a_ctv_performance, q7b_walled_gardens, q7c_ai_headcount, q7d_platform_fees, q8_attribution, q9_advice, user_agent`
+`timestamp, ref, name, title, agency, country, email, quote_permission, photo_url, consent, q1_ctv, q1_display, q1_dooh, q1_audio, q1_video, q1_linkedin, q1_other_social, q1_search, q1_ai_ads, q2_biggest_shift, q3_overrated, q4_testing, q5_ai, q6_client_asks, q7a_ctv_performance, q7b_walled_gardens, q7c_ai_headcount, q7d_platform_fees, q8_attribution, q9_advice, user_agent`
 
-The JSON the page sends uses exactly these keys, plus `company_fax` (the honeypot, never written to the Sheet).
+The JSON the page sends uses exactly these keys, plus three that are never written to the Sheet: `company_fax` (the honeypot), `photo_data` (the photo itself, saved to Drive) and `photo_name` (used for the photo's file name). `photo_url` is always filled in by the script, never by the page.

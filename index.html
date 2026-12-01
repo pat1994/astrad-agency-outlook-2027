@@ -286,6 +286,17 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
 .field label.choice, .field label.consent { display: flex; margin-bottom: 0; font-weight: 400; }
 .field label.choice { font-size: 16px; }
 .opt-tag { font-weight: 400; color: var(--muted); }
+.photo-field { margin-top: 18px; padding: 16px; border: 1px dashed var(--field-border); border-radius: var(--radius-card); background: var(--surface-soft); }
+.photo-field[hidden] { display: none; }
+.photo-field .label { display: block; font-weight: 500; color: var(--label); margin: 0; font-size: 15px; }
+.photo-field .helper { margin-top: 4px; }
+.photo-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+.photo-preview { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--field-border); background: var(--field-bg); }
+.photo-preview[hidden] { display: none; }
+.photo-pick { cursor: pointer; padding: 10px 20px; min-height: 44px; font-size: 15px; }
+.photo-pick:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.photo-remove { background: none; border: 0; padding: 8px 4px; font: inherit; font-size: 15px; color: var(--accent-strong); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.photo-remove[hidden] { display: none; }
 .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: var(--label); cursor: pointer; }
 .consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
 .consent a, .link { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 2px; }
@@ -541,6 +552,19 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
                 <label class="choice"><input type="radio" name="quote_permission" value="Don't quote me, use my answers for analysis only"><span>Don't quote me, use my answers for analysis only</span></label>
               </div>
               <p class="error" id="quote_permission-error" hidden>Please choose how we may quote you.</p>
+              <div class="photo-field" id="photo-field" hidden>
+                <p class="label" id="photo-label">Your photo <span class="opt-tag">(optional)</span></p>
+                <p class="helper" id="photo-help">A clear headshot works best. We only use it next to your quote in the report. JPG or PNG.</p>
+                <div class="photo-row">
+                  <img class="photo-preview" id="photo-preview" alt="Preview of your photo" hidden>
+                  <label class="btn btn-ghost photo-pick" for="photo">
+                    <span id="photo-pick-text">Upload a photo</span>
+                    <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" class="sr-only" aria-describedby="photo-help photo-error">
+                  </label>
+                  <button type="button" class="photo-remove" id="photo-remove" hidden>Remove</button>
+                </div>
+                <p class="error" id="photo-error" role="alert" hidden></p>
+              </div>
             </fieldset>
 
             <div class="field full" id="consent-group">
@@ -585,6 +609,10 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzRlrhyg5EQASBN0
 
   var DRAFT_KEY = "astrad_outlook_draft";
   var LAST_KEY = "astrad_outlook_last_submission";
+  var PHOTO_KEY = "astrad_outlook_photo";
+  var PHOTO_OPTION = "Name, title, agency and photo";
+  var PHOTO_MAX_SIDE = 1200;          // px; plenty for a portrait in a report
+  var PHOTO_MAX_INPUT = 25 * 1024 * 1024;
   var TOTAL = 4; // questionnaire steps (intro and thank-you not counted)
 
   var Q1_COLS = ["More budget", "Same", "Less budget", "Testing for the first time", "Not using"];
@@ -615,7 +643,7 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzRlrhyg5EQASBN0
 
   // Column order of the Google Sheet. Payload keys match these exactly.
   var COLUMNS = ["timestamp", "ref", "name", "title", "agency", "country", "email",
-    "quote_permission", "consent", "q1_ctv", "q1_display", "q1_dooh", "q1_audio", "q1_video", "q1_linkedin",
+    "quote_permission", "photo_url", "consent", "q1_ctv", "q1_display", "q1_dooh", "q1_audio", "q1_video", "q1_linkedin",
     "q1_other_social", "q1_search", "q1_ai_ads", "q2_biggest_shift", "q3_overrated", "q4_testing", "q5_ai",
     "q6_client_asks", "q7a_ctv_performance", "q7b_walled_gardens", "q7c_ai_headcount", "q7d_platform_fees",
     "q8_attribution", "q9_advice", "user_agent"];
@@ -750,6 +778,67 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzRlrhyg5EQASBN0
     store(DRAFT_KEY, { v: 1, step: step, ref: ref, data: collect(), saved: new Date().toISOString() });
   }
 
+  // ---------- Photo upload (only for the "Name, title, agency and photo" option) ----------
+  var photo = null; // data URL of the resized JPEG
+  var photoField = document.getElementById("photo-field");
+  var photoInput = document.getElementById("photo");
+  var photoPreview = document.getElementById("photo-preview");
+  var photoRemove = document.getElementById("photo-remove");
+  var photoError = document.getElementById("photo-error");
+  function wantsPhoto() {
+    var c = form.querySelector('input[name="quote_permission"]:checked');
+    return !!c && c.value === PHOTO_OPTION;
+  }
+  function syncPhotoField() { photoField.hidden = !wantsPhoto(); }
+  function showPhoto() {
+    photoPreview.hidden = !photo;
+    if (photo) photoPreview.src = photo; else photoPreview.removeAttribute("src");
+    photoRemove.hidden = !photo;
+    document.getElementById("photo-pick-text").textContent = photo ? "Choose a different photo" : "Upload a photo";
+  }
+  function setPhotoError(msg) { photoError.textContent = msg || ""; photoError.hidden = !msg; }
+  function resizeToJpeg(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); // flatten PNG transparency
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL("image/jpeg", 0.85));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
+      img.src = url;
+    });
+  }
+  photoInput.addEventListener("change", function () {
+    var file = photoInput.files && photoInput.files[0];
+    photoInput.value = "";
+    if (!file) return;
+    setPhotoError("");
+    if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name)) { setPhotoError("Please choose an image file (JPG or PNG)."); return; }
+    if (file.size > PHOTO_MAX_INPUT) { setPhotoError("That file is over 25 MB. Please choose a smaller photo."); return; }
+    resizeToJpeg(file).then(function (dataUrl) {
+      photo = dataUrl;
+      showPhoto();
+      try { localStorage.setItem(PHOTO_KEY, photo); } catch (e) {}
+    }).catch(function () {
+      setPhotoError("We couldn't read that image in this browser. Please try a JPG or PNG.");
+    });
+  });
+  photoRemove.addEventListener("click", function () {
+    photo = null; showPhoto(); setPhotoError("");
+    try { localStorage.removeItem(PHOTO_KEY); } catch (e) {}
+    photoInput.focus();
+  });
+  form.addEventListener("change", function (e) { if (e.target.name === "quote_permission") syncPhotoField(); });
+  try { photo = localStorage.getItem(PHOTO_KEY) || null; } catch (e) {}
+  showPhoto();
+
   var draft = load(DRAFT_KEY);
   if (draft && draft.data) {
     restore(draft.data);
@@ -760,6 +849,8 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzRlrhyg5EQASBN0
       document.getElementById("start-btn").innerHTML = 'Continue <span class="arrow" aria-hidden="true">→</span>';
     }
   }
+
+  syncPhotoField();
 
   form.addEventListener("input", function (e) { clearError(e.target); saveDraft(); });
   form.addEventListener("change", function (e) { clearError(e.target); saveDraft(); });
@@ -890,11 +981,17 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzRlrhyg5EQASBN0
     payload.ref = ref;
     payload.user_agent = navigator.userAgent;
     payload.company_fax = document.getElementById("company_fax").value; // honeypot, dropped server-side if filled
+    payload.photo_url = ""; // filled in by the script after it saves the photo to Drive
+    if (photo && wantsPhoto()) {
+      payload.photo_data = photo.split(",")[1]; // base64 JPEG, not written to the Sheet
+      payload.photo_name = (payload.name || "photo").replace(/[^\w\- ]+/g, "").trim().slice(0, 60) || "photo";
+    }
     return payload;
   }
 
   function thankYou() {
     drop(DRAFT_KEY);
+    drop(PHOTO_KEY);
     show(5);
     drop(LAST_KEY);
   }
@@ -914,7 +1011,8 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzRlrhyg5EQASBN0
     }
 
     var payload = buildPayload();
-    store(LAST_KEY, payload);
+    var copy = {}; Object.keys(payload).forEach(function (k) { if (k !== "photo_data") copy[k] = payload[k]; });
+    store(LAST_KEY, copy); // text-only fallback copy; the photo stays under its own key until thank-you
     submitting = true;
     nextBtn.disabled = true; backBtn.disabled = true;
     nextBtn.textContent = "Sending…";
