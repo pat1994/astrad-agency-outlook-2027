@@ -407,27 +407,12 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 
         <div class="q">
           <h3 class="q-title">About you</h3>
-          <p class="q-text">So we can attribute your quote correctly and send you the report.</p>
+          <p class="q-text">Two quick details so we can place your answers.</p>
           <div class="fields">
-            <div class="field">
-              <label for="name">Full name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
-              <p class="error" id="name-error" hidden>Please enter your full name.</p>
-            </div>
-            <div class="field">
-              <label for="title">Job title</label>
-              <input type="text" id="title" name="title" autocomplete="organization-title" required aria-describedby="title-error">
-              <p class="error" id="title-error" hidden>Please enter your job title.</p>
-            </div>
             <div class="field">
               <label for="agency">Agency name</label>
               <input type="text" id="agency" name="agency" autocomplete="organization" required aria-describedby="agency-error">
               <p class="error" id="agency-error" hidden>Please enter your agency's name.</p>
-            </div>
-            <div class="field">
-              <label for="website">Agency website <span class="opt-tag">(optional)</span></label>
-              <input type="url" id="website" name="website" autocomplete="url" inputmode="url" placeholder="agency.com" aria-describedby="website-error">
-              <p class="error" id="website-error" hidden>That doesn't look like a web address, e.g. agency.com</p>
             </div>
             <div class="field">
               <label for="country">Country</label>
@@ -435,18 +420,6 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
                 <option value="">Select a country</option>
               </select>
               <p class="error" id="country-error" hidden>Please select your country.</p>
-            </div>
-            <div class="field">
-              <label for="email">Work email</label>
-              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-help email-error">
-              <p class="helper" id="email-help">Used only to send you your quote for approval and the report.</p>
-              <p class="error" id="email-error" hidden>Please enter a valid email address.</p>
-            </div>
-            <div class="field full">
-              <label for="linkedin">LinkedIn profile URL <span class="opt-tag">(optional)</span></label>
-              <input type="url" id="linkedin" name="linkedin" inputmode="url" placeholder="linkedin.com/in/your-name" aria-describedby="linkedin-help linkedin-error">
-              <p class="helper" id="linkedin-help">So we can use your profile photo in the panel section.</p>
-              <p class="error" id="linkedin-error" hidden>Please enter a LinkedIn profile URL, e.g. linkedin.com/in/your-name</p>
             </div>
 
             <fieldset class="field full" id="quote_permission-group" aria-describedby="quote_permission-error">
@@ -530,7 +503,7 @@ const SHEET_ENDPOINT = "PASTE_APPS_SCRIPT_URL_HERE";
     "Slovakia", "Slovenia", "Spain", "Sweden", "Ukraine", "United Kingdom"];
 
   // Column order of the Google Sheet. Payload keys match these exactly.
-  var COLUMNS = ["timestamp", "ref", "name", "title", "agency", "website", "country", "email", "linkedin",
+  var COLUMNS = ["timestamp", "ref", "agency", "country",
     "quote_permission", "consent", "q1_ctv", "q1_display", "q1_dooh", "q1_audio", "q1_video", "q1_linkedin",
     "q1_other_social", "q1_search", "q1_ai_ads", "q2_biggest_shift", "q3_overrated", "q4_testing", "q5_ai",
     "q6_client_asks", "q7a_ctv_performance", "q7b_walled_gardens", "q7c_ai_headcount", "q7d_platform_fees",
@@ -714,15 +687,6 @@ const SHEET_ENDPOINT = "PASTE_APPS_SCRIPT_URL_HERE";
     if (note && el.value.trim()) note.hidden = true;
     setError(el.id, false);
   }
-  function normaliseUrl(v) {
-    v = v.trim();
-    if (!v) return "";
-    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
-    return v;
-  }
-  function validUrl(v) {
-    try { var u = new URL(v); return /\./.test(u.hostname); } catch (e) { return false; }
-  }
 
   function validateStep(n) {
     var firstBad = null;
@@ -745,19 +709,10 @@ const SHEET_ENDPOINT = "PASTE_APPS_SCRIPT_URL_HERE";
     if (n === 4) {
       var q9 = document.getElementById("q9_advice");
       var e9 = !q9.value.trim(); setError("q9_advice", e9); if (e9) bad(q9);
-      ["name", "title", "agency"].forEach(function (id) {
-        var el = document.getElementById(id); var e = !el.value.trim(); setError(id, e); if (e) bad(el);
-      });
-      var web = document.getElementById("website");
-      var webBad = !!web.value.trim() && !validUrl(normaliseUrl(web.value));
-      setError("website", webBad); if (webBad) bad(web);
+      var agency = document.getElementById("agency");
+      var aBad = !agency.value.trim(); setError("agency", aBad); if (aBad) bad(agency);
       var country = document.getElementById("country");
       var cBad = !country.value; setError("country", cBad); if (cBad) bad(country);
-      var email = document.getElementById("email");
-      var eBad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()); setError("email", eBad); if (eBad) bad(email);
-      var li = document.getElementById("linkedin");
-      var liBad = !!li.value.trim() && !(validUrl(normaliseUrl(li.value)) && /(^|\.)linkedin\.com$/i.test(new URL(normaliseUrl(li.value)).hostname));
-      setError("linkedin", liBad); if (liBad) bad(li);
       var qp = !!form.querySelector('input[name="quote_permission"]:checked');
       document.getElementById("quote_permission-error").hidden = qp;
       document.getElementById("quote_permission-group").classList.toggle("has-error", !qp);
@@ -793,8 +748,6 @@ const SHEET_ENDPOINT = "PASTE_APPS_SCRIPT_URL_HERE";
     COLUMNS.forEach(function (c) { payload[c] = d[c] !== undefined ? String(d[c]).trim() : ""; });
     payload.timestamp = new Date().toISOString();
     payload.ref = ref;
-    payload.website = normaliseUrl(d.website || "");
-    payload.linkedin = normaliseUrl(d.linkedin || "");
     payload.user_agent = navigator.userAgent;
     payload.company_fax = document.getElementById("company_fax").value; // honeypot, dropped server-side if filled
     return payload;

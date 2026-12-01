@@ -93,7 +93,7 @@ Tips:
 
 - **4 steps** after the intro: Channels → Strategy → How agencies work → Advice + About you, then a thank-you screen.
 - **Autosave:** every answer is saved in the respondent's browser (localStorage). Closing the tab is fine. Coming back shows a "Continue" button that jumps to the last step. The saved copy is cleared after submitting.
-- **Required:** Q1 (every row), Q2, Q9 and all "About you" fields except website and LinkedIn. Missing answers are highlighted and the page scrolls to the first one.
+- **Required:** Q1 (every row), Q2, Q9 and agency, country, how we may quote you, and consent. Missing answers are highlighted and the page scrolls to the first one.
 - **Optional text answers:** if left empty, the first click on Next shows "Even one sentence helps". A second click continues.
 - **Spam:** a hidden field (`company_fax`) that people can't see. If it's filled, the page shows the thank-you screen but sends nothing, and the script ignores it too.
 - **Sending:** the page can't read Google's reply (that's how this no-CORS setup works), so it shows the thank-you screen once the request has gone out. A copy of the submission is kept under `astrad_outlook_last_submission` in the browser until then.
@@ -101,6 +101,6 @@ Tips:
 
 ## Sheet columns
 
-`timestamp, ref, name, title, agency, website, country, email, linkedin, quote_permission, consent, q1_ctv, q1_display, q1_dooh, q1_audio, q1_video, q1_linkedin, q1_other_social, q1_search, q1_ai_ads, q2_biggest_shift, q3_overrated, q4_testing, q5_ai, q6_client_asks, q7a_ctv_performance, q7b_walled_gardens, q7c_ai_headcount, q7d_platform_fees, q8_attribution, q9_advice, user_agent`
+`timestamp, ref, agency, country, quote_permission, consent, q1_ctv, q1_display, q1_dooh, q1_audio, q1_video, q1_linkedin, q1_other_social, q1_search, q1_ai_ads, q2_biggest_shift, q3_overrated, q4_testing, q5_ai, q6_client_asks, q7a_ctv_performance, q7b_walled_gardens, q7c_ai_headcount, q7d_platform_fees, q8_attribution, q9_advice, user_agent`
 
 The JSON the page sends uses exactly these keys, plus `company_fax` (the honeypot, never written to the Sheet).

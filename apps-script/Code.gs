@@ -12,7 +12,7 @@ var HONEYPOT_FIELD = 'company_fax';
 
 // Column order. The questionnaire sends exactly these keys (plus the honeypot).
 var HEADERS = [
-  'timestamp', 'ref', 'name', 'title', 'agency', 'website', 'country', 'email', 'linkedin',
+  'timestamp', 'ref', 'agency', 'country',
   'quote_permission', 'consent',
   'q1_ctv', 'q1_display', 'q1_dooh', 'q1_audio', 'q1_video', 'q1_linkedin', 'q1_other_social',
   'q1_search', 'q1_ai_ads',
