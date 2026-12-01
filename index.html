@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B Agency Outlook 2027 | ASTRAD</title>
+<meta name="description" content="ASTRAD research panel: B2B agency leaders on where paid media is heading in 2027.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://astrad.io/wp-content/uploads/2023/10/cropped-base_icon_transparent_background.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------------
+   ASTRAD brand values, taken from astrad.io on 2026-12-01
+   (Elementor kit post-8.css, homepage post-40.css, header post-10.css,
+   Kadence global palette):
+   - Primary purple   #8063C2  (--e-global-color-primary, buttons)
+   - Secondary green  #2FBD92  (--e-global-color-secondary, button hover)
+   - Deep purple      #491D8B / #29174D (accents, dark sections)
+   - Headings         #050706, Playfair Display 600 (h1 100px, h2 52px, h3 32px)
+   - Body text        #3C3C3C / #787878, Inter 300–400, 16px, line-height 1.6–1.8
+   - Labels           #222222, Inter 400 16px
+   - Light surfaces   #F9F9F9, #F6F6F9, #E8E0FC (lavender tint)
+   - Hero gradient    linear-gradient(138.94deg, #FDEEFF 0%, #E2F5FE 100%)
+   - Buttons          radius 4px, padding 14px 30px, 16px/700, white text,
+                      font "Basis Grotesque PRO" (commercial, not on Google Fonts
+                      -> fallback: Inter 600)
+   - Cards            radius 10px, shadow 0 3px 10px rgba(0,0,0,.08), padding 30–35px
+   - Sections         padding 60–70px vertical, content width 1260px
+   Accessibility deviation: the site's hover (#2FBD92 with white text) is only
+   2.4:1 contrast, so button hover here uses deep purple #491D8B instead; the
+   green is kept for the progress bar and success states.
+   ------------------------------------------------------------------ */
+:root {
+  --purple: #8063C2;
+  --purple-deep: #491D8B;
+  --purple-ink: #29174D;
+  --green: #2FBD92;
+  --green-ink: #1E7D60;
+  --lavender: #E8E0FC;
+  --ink: #050706;
+  --text: #3C3C3C;
+  --muted: #6B6B6B;
+  --label: #222222;
+  --line: #E0DCDC;
+  --surface: #FFFFFF;
+  --surface-soft: #F6F6F9;
+  --error: #B42318;
+  --error-bg: #FEF3F2;
+  --radius-btn: 4px;
+  --radius-card: 10px;
+  --shadow: 0 3px 10px rgba(0, 0, 0, .08);
+  --grad: linear-gradient(138.94deg, #FDEEFF 0%, #E2F5FE 100%);
+  --brand-grad: linear-gradient(90deg, #8063C2 0%, #2FBD92 100%);
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--grad);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link { position: absolute; left: 16px; top: -60px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: var(--radius-btn); z-index: 10; }
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
+
+/* Header */
+.site-header { padding: 24px 20px 0; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo img { display: block; height: 30px; width: auto; }
+.tag { font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--purple-deep); }
+
+.wrap { max-width: 880px; margin: 0 auto; }
+main { padding: 32px 20px 64px; }
+
+/* Progress */
+.progress { margin-bottom: 20px; }
+.progress[hidden] { display: none; }
+.progress-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; margin-bottom: 8px; }
+.progress-step { font-weight: 600; color: var(--purple-deep); }
+.progress-name { color: var(--muted); }
+.progress-track { height: 6px; background: rgba(128, 99, 194, .15); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: var(--brand-grad); border-radius: 99px; transition: width .35s ease; }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 48px 56px;
+}
+.step[hidden] { display: none; }
+.step:focus { outline: none; }
+
+h1, h2, h3 { font-family: var(--serif); color: var(--ink); font-weight: 600; margin: 0; }
+h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.1; letter-spacing: -.01em; }
+h2 { font-size: clamp(30px, 4.5vw, 40px); line-height: 1.15; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); margin: 0 0 14px; }
+.lede { font-size: 19px; font-weight: 300; line-height: 1.7; color: var(--text); margin: 22px 0 0; max-width: 60ch; }
+.step-intro { color: var(--muted); margin: 10px 0 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; list-style: none; padding: 0; margin: 28px 0 0; font-size: 14px; color: var(--muted); }
+.facts li { display: flex; align-items: center; gap: 8px; }
+.facts li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.restore-note { margin: 24px 0 0; padding: 12px 16px; background: var(--surface-soft); border-left: 3px solid var(--green); border-radius: 4px; font-size: 15px; }
+.restore-note[hidden] { display: none; }
+
+/* Questions */
+.q { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+.q:first-of-type { margin-top: 32px; }
+.q-title { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--ink); line-height: 1.3; margin: 0; padding: 0; }
+.q-num { color: var(--purple); margin-right: 6px; }
+.q-text { margin: 10px 0 0; font-size: 17px; line-height: 1.65; color: var(--label); max-width: 68ch; }
+.badge { display: inline-block; margin-left: 8px; padding: 2px 8px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .02em; vertical-align: middle; border-radius: 99px; background: var(--surface-soft); color: var(--muted); }
+.badge.req { background: var(--lavender); color: var(--purple-deep); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+fieldset > legend { float: left; width: 100%; margin-bottom: 10px; }
+fieldset > legend + * { clear: both; margin-top: 0; }
+
+textarea, input[type=text], input[type=email], input[type=url], select {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #CFCAD8;
+  border-radius: var(--radius-btn);
+  padding: 12px 14px;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea { min-height: 150px; resize: vertical; line-height: 1.6; margin-top: 16px; }
+textarea:hover, input:hover, select:hover { border-color: #A99BD0; }
+textarea:focus, input[type=text]:focus, input[type=email]:focus, input[type=url]:focus, select:focus {
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(128, 99, 194, .25);
+}
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23491D8B' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+.helper { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.soft-note { font-size: 14px; color: var(--purple-deep); background: var(--lavender); border-radius: 4px; padding: 8px 12px; margin: 10px 0 0; }
+.soft-note[hidden] { display: none; }
+.error { color: var(--error); font-size: 14px; font-weight: 500; margin: 8px 0 0; }
+.error[hidden] { display: none; }
+.has-error textarea, .has-error input[type=text], .has-error input[type=email], .has-error input[type=url], .has-error select { border-color: var(--error); }
+
+/* Radio grid (Q1, Q7) */
+.grid { margin-top: 22px; }
+.grid-head, .grid-row { display: grid; grid-template-columns: minmax(180px, var(--label-fr, 1.6fr)) repeat(var(--cols), minmax(0, 1fr)); align-items: center; }
+.grid-head { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.3; text-align: center; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
+.grid-head span { padding: 0 4px; }
+.grid-head span:first-child { text-align: left; padding: 0; }
+.grid-row { border-bottom: 1px solid var(--line); min-height: 56px; }
+.grid-row:nth-child(even) { background: #FBFAFD; }
+.row-label { font-weight: 500; color: var(--label); padding: 12px 12px 12px 8px; font-size: 15.5px; line-height: 1.35; }
+.opt { position: relative; display: flex; justify-content: center; align-items: center; height: 100%; min-height: 56px; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #A99BD0; background: #fff; transition: border-color .15s, background .15s, box-shadow .15s; flex: none; }
+.opt:hover .dot { border-color: var(--purple); }
+.opt input:checked + .dot { border-color: var(--purple); background: radial-gradient(circle, var(--purple) 0 5px, #fff 6px); }
+.opt input:focus-visible + .dot { outline: 3px solid var(--purple); outline-offset: 3px; }
+.opt .opt-text { display: none; }
+.grid-row.row-error { background: var(--error-bg); }
+.grid-row.row-error .row-label { color: var(--error); }
+
+/* Choice list (quote permission) */
+.choices { display: grid; gap: 10px; margin-top: 12px; }
+.choice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid #CFCAD8; border-radius: var(--radius-btn); cursor: pointer; background: #fff; transition: border-color .15s, background .15s; }
+.choice:hover { border-color: var(--purple); }
+.choice input { margin: 3px 0 0; width: 18px; height: 18px; accent-color: var(--purple); flex: none; }
+.choice:has(input:checked) { border-color: var(--purple); background: #F7F4FD; }
+.choice:has(input:focus-visible) { outline: 3px solid var(--purple); outline-offset: 2px; }
+.choice input:focus-visible { outline: none; }
+
+/* Form fields (About you) */
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; margin-top: 24px; }
+.field.full { grid-column: 1 / -1; }
+.field label, .field .label { display: block; font-weight: 500; color: var(--label); margin-bottom: 6px; font-size: 15px; }
+.field label.choice, .field label.consent { display: flex; margin-bottom: 0; font-weight: 400; }
+.field label.choice { font-size: 16px; }
+.opt-tag { font-weight: 400; color: var(--muted); }
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: var(--label); cursor: pointer; }
+.consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--purple); flex: none; }
+.consent a, .link { color: var(--purple-deep); text-decoration: underline; text-underline-offset: 2px; }
+.consent a:hover, .link:hover { color: var(--purple); }
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* Buttons */
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.actions[hidden] { display: none; }
+.actions .spacer { flex: 1; }
+.btn {
+  font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: .01em;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 30px; border-radius: var(--radius-btn); border: 2px solid transparent;
+  cursor: pointer; text-decoration: none; transition: background .15s, color .15s, border-color .15s;
+  min-height: 48px;
+}
+.btn-primary { background: var(--purple); color: #fff; }
+.btn-primary:hover { background: var(--purple-deep); }
+.btn-primary:disabled { background: #A99BD0; cursor: progress; }
+.btn-ghost { background: transparent; color: var(--purple-deep); border-color: #CFCAD8; }
+.btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+.btn .arrow { transition: transform .15s; }
+.btn:hover .arrow { transform: translateX(3px); }
+.submit-error { margin: 16px 0 0; padding: 12px 16px; background: var(--error-bg); color: var(--error); border-radius: 4px; font-size: 15px; }
+.submit-error[hidden] { display: none; }
+
+/* Thank you */
+.thanks { text-align: center; padding-top: 64px; padding-bottom: 64px; }
+.check { width: 64px; height: 64px; margin: 0 auto 28px; border-radius: 50%; background: var(--brand-grad); display: grid; place-items: center; }
+.thanks .lede { margin-left: auto; margin-right: auto; }
+
+.site-footer { text-align: center; font-size: 13px; color: var(--muted); padding: 0 20px 40px; }
+.site-footer a { color: var(--muted); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .site-header { padding: 18px 16px 0; }
+  .logo img { height: 24px; }
+  .tag { font-size: 11px; }
+  main { padding: 20px 16px 48px; }
+  .card { padding: 28px 20px; }
+  .lede { font-size: 17px; }
+  .q { margin-top: 32px; padding-top: 28px; }
+  .q-title { font-size: 21px; }
+  .q-text { font-size: 16px; }
+  .fields { grid-template-columns: 1fr; gap: 18px; }
+
+  /* Grid -> stacked cards */
+  .grid-head { display: none; }
+  .grid-row {
+    display: block; background: var(--surface-soft) !important; border: 1px solid var(--line);
+    border-radius: var(--radius-card); padding: 14px; margin-bottom: 12px; min-height: 0;
+  }
+  .row-label { display: block; padding: 0 0 10px; font-size: 16px; font-weight: 600; }
+  .grid-row .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt { height: auto; min-height: 44px; justify-content: flex-start; gap: 10px; padding: 9px 14px 9px 12px; background: #fff; border: 1px solid #CFCAD8; border-radius: 99px; flex: 0 1 auto; }
+  .opt:has(input:checked) { border-color: var(--purple); background: #F7F4FD; }
+  .opt .dot { width: 18px; height: 18px; }
+  .opt input:checked + .dot { background: radial-gradient(circle, var(--purple) 0 4px, #fff 5px); }
+  .opt .opt-text { display: inline; font-size: 14.5px; color: var(--label); line-height: 1.25; }
+  .grid-row.row-error { border-color: var(--error); background: var(--error-bg) !important; }
+
+  .actions .btn { white-space: nowrap; padding-left: 18px; padding-right: 18px; }
+  #next-btn { flex: 1 1 auto; }
+  #back-btn { flex: 0 0 auto; }
+  .actions .spacer { display: none; }
+}
+@media (min-width: 721px) {
+  .grid-row .opts { display: contents; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the questionnaire</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="https://astrad.io" aria-label="ASTRAD website">
+      <img src="https://astrad.io/wp-content/uploads/2023/03/base_logo_transparent_background.png" alt="ASTRAD" width="177" height="30">
+    </a>
+    <span class="tag">Research panel</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="progress" id="progress" hidden>
+      <div class="progress-meta">
+        <span class="progress-step" id="progress-label" aria-live="polite">Step 1 of 4</span>
+        <span class="progress-name" id="progress-name"></span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <form id="survey" class="card" novalidate>
+      <!-- Honeypot: humans never see or fill this -->
+      <div class="hp" aria-hidden="true">
+        <label for="company_fax">Company fax (leave empty)</label>
+        <input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off">
+      </div>
+
+      <!-- STEP 0: Intro -->
+      <section class="step" data-step="0" tabindex="-1" aria-labelledby="intro-title">
+        <p class="eyebrow">ASTRAD Research · Report out January 2027</p>
+        <h1 id="intro-title">B2B Agency Outlook 2027</h1>
+        <p class="lede">We're asking 20–30 B2B agency leaders across DACH and Europe where paid media is heading in 2027. About 15 minutes, written answers. You'll get the report before anyone else, and we'll send you your quote for approval before we publish.</p>
+        <ul class="facts">
+          <li>9 questions</li>
+          <li>About 15 minutes</li>
+          <li>Your answers save as you type</li>
+        </ul>
+        <p class="restore-note" id="restore-note" hidden>Welcome back. Your earlier answers are saved on this device, so you can pick up where you left off.</p>
+        <div class="actions">
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-primary" id="start-btn">Start <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <!-- STEP 1: Channels -->
+      <section class="step" data-step="1" data-name="Channels" tabindex="-1" aria-labelledby="s1-title" hidden>
+        <p class="eyebrow">Channels</p>
+        <h2 id="s1-title">Where the money goes</h2>
+        <fieldset class="q" id="q1" data-required-grid="q1">
+          <legend class="q-title"><span class="q-num">Q1.</span>Channels in 2027<span class="badge req">Required</span></legend>
+          <p class="q-text" id="q1-desc">For each channel, pick what best describes your clients' plans for 2027.</p>
+          <div class="grid" style="--cols:5" id="q1-grid"></div>
+          <p class="error" id="q1-error" hidden>Please pick one option for every channel. The highlighted rows still need an answer.</p>
+        </fieldset>
+      </section>
+
+      <!-- STEP 2: Strategy -->
+      <section class="step" data-step="2" data-name="Strategy" tabindex="-1" aria-labelledby="s2-title" hidden>
+        <p class="eyebrow">Strategy</p>
+        <h2 id="s2-title">Shifts, hype and tests</h2>
+
+        <div class="q">
+          <label class="q-title" for="q2_biggest_shift"><span class="q-num">Q2.</span>The biggest shift<span class="badge req">Required</span></label>
+          <p class="q-text" id="q2-desc">Which channel or tactic gets the biggest budget increase for your clients in 2027? Why, and where is that budget coming from?</p>
+          <textarea id="q2_biggest_shift" name="q2_biggest_shift" required aria-describedby="q2-desc q2-help q2_biggest_shift-error"></textarea>
+          <p class="helper" id="q2-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
+          <p class="error" id="q2_biggest_shift-error" hidden>Please share your view here, even a short answer works.</p>
+        </div>
+
+        <div class="q">
+          <label class="q-title" for="q3_overrated"><span class="q-num">Q3.</span>Overrated<span class="badge">Optional</span></label>
+          <p class="q-text" id="q3-desc">What's overrated right now? Name a specific channel, tactic or trend that everyone talks about but won't get real budget from your clients in 2027.</p>
+          <textarea id="q3_overrated" name="q3_overrated" data-optional aria-describedby="q3-desc q3-help q3_overrated-note"></textarea>
+          <p class="helper" id="q3-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
+          <p class="soft-note" id="q3_overrated-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
+        </div>
+
+        <div class="q">
+          <label class="q-title" for="q4_testing"><span class="q-num">Q4.</span>Testing<span class="badge">Optional</span></label>
+          <p class="q-text" id="q4-desc">Apart from channels, what's one thing you'll test in 2027 (a format, tactic or tool), and what would make it a success?</p>
+          <textarea id="q4_testing" name="q4_testing" data-optional aria-describedby="q4-desc q4-help q4_testing-note"></textarea>
+          <p class="helper" id="q4-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
+          <p class="soft-note" id="q4_testing-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
+        </div>
+      </section>
+
+      <!-- STEP 3: How agencies work -->
+      <section class="step" data-step="3" data-name="How agencies work" tabindex="-1" aria-labelledby="s3-title" hidden>
+        <p class="eyebrow">How agencies work</p>
+        <h2 id="s3-title">AI, clients and measurement</h2>
+
+        <div class="q">
+          <label class="q-title" for="q5_ai"><span class="q-num">Q5.</span>AI<span class="badge">Optional</span></label>
+          <p class="q-text" id="q5-desc">How has AI changed how your agency plans, buys or reports paid media this year? Give one concrete example, and tell us what you stopped doing because of it.</p>
+          <textarea id="q5_ai" name="q5_ai" data-optional aria-describedby="q5-desc q5-help q5_ai-note"></textarea>
+          <p class="helper" id="q5-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
+          <p class="soft-note" id="q5_ai-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
+        </div>
+
+        <div class="q">
+          <label class="q-title" for="q6_client_asks"><span class="q-num">Q6.</span>Client asks<span class="badge">Optional</span></label>
+          <p class="q-text" id="q6-desc">What are clients asking you for now that they didn't ask for 12 months ago?</p>
+          <textarea id="q6_client_asks" name="q6_client_asks" data-optional aria-describedby="q6-desc q6-help q6_client_asks-note"></textarea>
+          <p class="helper" id="q6-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
+          <p class="soft-note" id="q6_client_asks-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
+        </div>
+
+        <fieldset class="q" id="q7">
+          <legend class="q-title"><span class="q-num">Q7.</span>Agree or disagree?<span class="badge">Optional</span></legend>
+          <p class="q-text">One choice per statement.</p>
+          <div class="grid" style="--cols:5;--label-fr:2.6fr" id="q7-grid"></div>
+        </fieldset>
+
+        <div class="q">
+          <label class="q-title" for="q8_attribution"><span class="q-num">Q8.</span>Attribution<span class="badge">Optional</span></label>
+          <p class="q-text" id="q8-desc">Which channel in your clients' mix gets less credit than it deserves because of how results are measured today, and how do you make the case for it to clients?</p>
+          <textarea id="q8_attribution" name="q8_attribution" data-optional aria-describedby="q8-desc q8-help q8_attribution-note"></textarea>
+          <p class="helper" id="q8-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
+          <p class="soft-note" id="q8_attribution-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
+        </div>
+      </section>
+
+      <!-- STEP 4: Advice + About you -->
+      <section class="step" data-step="4" data-name="Advice and about you" tabindex="-1" aria-labelledby="s4-title" hidden>
+        <p class="eyebrow">Advice + About you</p>
+        <h2 id="s4-title">One last thought</h2>
+
+        <div class="q">
+          <label class="q-title" for="q9_advice"><span class="q-num">Q9.</span>Advice<span class="badge req">Required</span></label>
+          <p class="q-text" id="q9-desc">What's one piece of advice you'd give a marketer planning their 2027 paid media budget?</p>
+          <textarea id="q9_advice" name="q9_advice" required aria-describedby="q9-desc q9-help q9_advice-error"></textarea>
+          <p class="helper" id="q9-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
+          <p class="error" id="q9_advice-error" hidden>Please share one piece of advice.</p>
+        </div>
+
+        <div class="q">
+          <h3 class="q-title">About you</h3>
+          <p class="q-text">So we can attribute your quote correctly and send you the report.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <p class="error" id="name-error" hidden>Please enter your full name.</p>
+            </div>
+            <div class="field">
+              <label for="title">Job title</label>
+              <input type="text" id="title" name="title" autocomplete="organization-title" required aria-describedby="title-error">
+              <p class="error" id="title-error" hidden>Please enter your job title.</p>
+            </div>
+            <div class="field">
+              <label for="agency">Agency name</label>
+              <input type="text" id="agency" name="agency" autocomplete="organization" required aria-describedby="agency-error">
+              <p class="error" id="agency-error" hidden>Please enter your agency's name.</p>
+            </div>
+            <div class="field">
+              <label for="website">Agency website <span class="opt-tag">(optional)</span></label>
+              <input type="url" id="website" name="website" autocomplete="url" inputmode="url" placeholder="agency.com" aria-describedby="website-error">
+              <p class="error" id="website-error" hidden>That doesn't look like a web address, e.g. agency.com</p>
+            </div>
+            <div class="field">
+              <label for="country">Country</label>
+              <select id="country" name="country" autocomplete="country-name" required aria-describedby="country-error">
+                <option value="">Select a country</option>
+              </select>
+              <p class="error" id="country-error" hidden>Please select your country.</p>
+            </div>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-help email-error">
+              <p class="helper" id="email-help">Used only to send you your quote for approval and the report.</p>
+              <p class="error" id="email-error" hidden>Please enter a valid email address.</p>
+            </div>
+            <div class="field full">
+              <label for="linkedin">LinkedIn profile URL <span class="opt-tag">(optional)</span></label>
+              <input type="url" id="linkedin" name="linkedin" inputmode="url" placeholder="linkedin.com/in/your-name" aria-describedby="linkedin-help linkedin-error">
+              <p class="helper" id="linkedin-help">So we can use your profile photo in the panel section.</p>
+              <p class="error" id="linkedin-error" hidden>Please enter a LinkedIn profile URL, e.g. linkedin.com/in/your-name</p>
+            </div>
+
+            <fieldset class="field full" id="quote_permission-group" aria-describedby="quote_permission-error">
+              <legend class="label">How may we quote you?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="quote_permission" value="Name, title, agency and photo" required><span>Name, title, agency and photo</span></label>
+                <label class="choice"><input type="radio" name="quote_permission" value="Agency type and role only (anonymous)"><span>Agency type and role only (anonymous)</span></label>
+                <label class="choice"><input type="radio" name="quote_permission" value="Don't quote me, use my answers for analysis only"><span>Don't quote me, use my answers for analysis only</span></label>
+              </div>
+              <p class="error" id="quote_permission-error" hidden>Please choose how we may quote you.</p>
+            </fieldset>
+
+            <div class="field full" id="consent-group">
+              <label class="consent">
+                <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consent-error">
+                <span>I agree that ASTRAD may store my answers and use them for the B2B Agency Outlook 2027. I'll see my quote before it's published. <a href="https://astrad.io/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></span>
+              </label>
+              <p class="error" id="consent-error" hidden>Please confirm so we can use your answers.</p>
+            </div>
+          </div>
+        </div>
+        <p class="submit-error" id="submit-error" role="alert" hidden></p>
+      </section>
+
+      <!-- STEP 5: Thank you -->
+      <section class="step thanks" data-step="5" tabindex="-1" aria-labelledby="thanks-title" hidden>
+        <div class="check" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h2 id="thanks-title">Thank you, your answers are in.</h2>
+        <p class="lede">We'll be in touch with your quote for approval and send you the report in January 2027.</p>
+      </section>
+
+      <div class="actions" id="nav" hidden>
+        <button type="button" class="btn btn-ghost" id="back-btn"><span aria-hidden="true">←</span> Back</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-primary" id="next-btn">Next <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer">
+  © ASTRAD · <a href="https://astrad.io/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a>
+</footer>
+
+<script>
+const SHEET_ENDPOINT = "PASTE_APPS_SCRIPT_URL_HERE";
+
+(function () {
+  "use strict";
+
+  var DRAFT_KEY = "astrad_outlook_draft";
+  var LAST_KEY = "astrad_outlook_last_submission";
+  var TOTAL = 4; // questionnaire steps (intro and thank-you not counted)
+
+  var Q1_COLS = ["More budget", "Same", "Less budget", "Testing for the first time", "Not using"];
+  var Q1_ROWS = [
+    ["q1_ctv", "Connected TV (CTV)"],
+    ["q1_display", "Programmatic display"],
+    ["q1_dooh", "Digital out-of-home (DOOH)"],
+    ["q1_audio", "Digital audio"],
+    ["q1_video", "YouTube / online video"],
+    ["q1_linkedin", "LinkedIn Ads"],
+    ["q1_other_social", "Other paid social"],
+    ["q1_search", "Paid search"],
+    ["q1_ai_ads", "Ads in AI assistants / AI search"]
+  ];
+  var Q7_COLS = ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"];
+  var Q7_ROWS = [
+    ["q7a_ctv_performance", "(a) CTV is now a performance channel, not just a brand channel."],
+    ["q7b_walled_gardens", "(b) Walled gardens will take a bigger share of our clients' budgets in 2027."],
+    ["q7c_ai_headcount", "(c) AI will reduce the number of people we need on media buying."],
+    ["q7d_platform_fees", "(d) Clients increasingly question platform and tech fees in their media costs."]
+  ];
+  var COUNTRIES_TOP = ["Germany", "Austria", "Switzerland"];
+  var COUNTRIES_EU = ["Albania", "Andorra", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus",
+    "Czechia", "Denmark", "Estonia", "Finland", "France", "Greece", "Hungary", "Iceland", "Ireland", "Italy",
+    "Kosovo", "Latvia", "Liechtenstein", "Lithuania", "Luxembourg", "Malta", "Moldova", "Monaco", "Montenegro",
+    "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "San Marino", "Serbia",
+    "Slovakia", "Slovenia", "Spain", "Sweden", "Ukraine", "United Kingdom"];
+
+  // Column order of the Google Sheet. Payload keys match these exactly.
+  var COLUMNS = ["timestamp", "ref", "name", "title", "agency", "website", "country", "email", "linkedin",
+    "quote_permission", "consent", "q1_ctv", "q1_display", "q1_dooh", "q1_audio", "q1_video", "q1_linkedin",
+    "q1_other_social", "q1_search", "q1_ai_ads", "q2_biggest_shift", "q3_overrated", "q4_testing", "q5_ai",
+    "q6_client_asks", "q7a_ctv_performance", "q7b_walled_gardens", "q7c_ai_headcount", "q7d_platform_fees",
+    "q8_attribution", "q9_advice", "user_agent"];
+
+  var form = document.getElementById("survey");
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var nav = document.getElementById("nav");
+  var backBtn = document.getElementById("back-btn");
+  var nextBtn = document.getElementById("next-btn");
+  var progress = document.getElementById("progress");
+  var current = 0;
+  var softWarned = {}; // step -> true once the "even one sentence helps" note was shown
+  var ref = "";
+  var submitting = false;
+
+  // ---------- Storage helpers (never throw) ----------
+  function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+  function load(key) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function drop(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+  // ---------- Build radio grids ----------
+  function buildGrid(containerId, rows, cols, groupLabelPrefix) {
+    var grid = document.getElementById(containerId);
+    var head = document.createElement("div");
+    head.className = "grid-head";
+    head.setAttribute("aria-hidden", "true");
+    head.innerHTML = "<span></span>" + cols.map(function (c) { return "<span>" + c + "</span>"; }).join("");
+    grid.appendChild(head);
+    rows.forEach(function (row) {
+      var key = row[0], label = row[1];
+      var fs = document.createElement("div");
+      fs.className = "grid-row";
+      fs.id = "row-" + key;
+      fs.setAttribute("role", "radiogroup");
+      fs.setAttribute("aria-labelledby", "label-" + key);
+      var html = '<span class="row-label" id="label-' + key + '">' + label + '</span><div class="opts">';
+      cols.forEach(function (c, i) {
+        var id = key + "-" + i;
+        html += '<label class="opt" for="' + id + '"><input type="radio" id="' + id + '" name="' + key +
+          '" value="' + c + '"><span class="dot" aria-hidden="true"></span><span class="opt-text">' + c +
+          '</span><span class="sr-only">' + c + "</span></label>";
+      });
+      html += "</div>";
+      fs.innerHTML = html;
+      grid.appendChild(fs);
+    });
+  }
+  buildGrid("q1-grid", Q1_ROWS, Q1_COLS);
+  buildGrid("q7-grid", Q7_ROWS, Q7_COLS);
+  // On mobile the visible .opt-text already names the option; hide the duplicate sr-only copy there.
+  var mq = window.matchMedia("(max-width: 720px)");
+  function syncOptLabels() {
+    document.querySelectorAll(".opt").forEach(function (l) {
+      l.querySelector(".opt-text").setAttribute("aria-hidden", mq.matches ? "false" : "true");
+      l.querySelector(".sr-only").setAttribute("aria-hidden", mq.matches ? "true" : "false");
+    });
+  }
+  syncOptLabels();
+  if (mq.addEventListener) mq.addEventListener("change", syncOptLabels);
+
+  // ---------- Countries ----------
+  var sel = document.getElementById("country");
+  function addGroup(label, list) {
+    var g = document.createElement("optgroup"); g.label = label;
+    list.forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; g.appendChild(o); });
+    sel.appendChild(g);
+  }
+  addGroup("DACH", COUNTRIES_TOP);
+  addGroup("Europe", COUNTRIES_EU);
+  var other = document.createElement("option"); other.value = "Other"; other.textContent = "Other"; sel.appendChild(other);
+
+  // ---------- Ref tracking ----------
+  try {
+    var p = new URLSearchParams(window.location.search).get("ref");
+    if (p) ref = p.trim().slice(0, 200);
+  } catch (e) {}
+
+  // ---------- Collect / restore ----------
+  function collect() {
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.name === "company_fax") return;
+      if (el.type === "radio") { if (el.checked) data[el.name] = el.value; else if (!(el.name in data)) data[el.name] = ""; }
+      else if (el.type === "checkbox") data[el.name] = el.checked ? "yes" : "";
+      else data[el.name] = el.value;
+    });
+    return data;
+  }
+  function restore(data) {
+    Object.keys(data).forEach(function (name) {
+      var els = form.elements[name];
+      if (!els || name === "company_fax") return;
+      if (els.length !== undefined && els[0] && els[0].type === "radio") {
+        Array.prototype.forEach.call(els, function (r) { r.checked = r.value === data[name]; });
+      } else if (els.type === "checkbox") {
+        els.checked = data[name] === "yes";
+      } else if (els.tagName) {
+        els.value = data[name] || "";
+      }
+    });
+  }
+  function saveDraft() {
+    if (current >= 5) return;
+    var prev = load(DRAFT_KEY);
+    var step = current >= 1 ? current : (prev && prev.step) || 0;
+    store(DRAFT_KEY, { v: 1, step: step, ref: ref, data: collect(), saved: new Date().toISOString() });
+  }
+
+  var draft = load(DRAFT_KEY);
+  if (draft && draft.data) {
+    restore(draft.data);
+    if (!ref && draft.ref) ref = draft.ref;
+    var hasAnswers = Object.keys(draft.data).some(function (k) { return draft.data[k]; });
+    if (hasAnswers) {
+      document.getElementById("restore-note").hidden = false;
+      document.getElementById("start-btn").innerHTML = 'Continue <span class="arrow" aria-hidden="true">→</span>';
+    }
+  }
+
+  form.addEventListener("input", function (e) { clearError(e.target); saveDraft(); });
+  form.addEventListener("change", function (e) { clearError(e.target); saveDraft(); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  // ---------- Navigation ----------
+  function show(n, focus) {
+    current = n;
+    steps.forEach(function (s) { s.hidden = Number(s.dataset.step) !== n; });
+    var inQuestions = n >= 1 && n <= TOTAL;
+    progress.hidden = !inQuestions;
+    nav.hidden = !inQuestions;
+    if (inQuestions) {
+      document.getElementById("progress-label").textContent = "Step " + n + " of " + TOTAL;
+      document.getElementById("progress-name").textContent = steps[n].dataset.name || "";
+      document.getElementById("progress-fill").style.width = (n / TOTAL * 100) + "%";
+      document.getElementById("progress-bar").setAttribute("aria-valuenow", String(n));
+      nextBtn.innerHTML = n === TOTAL ? "Submit answers" : 'Next <span class="arrow" aria-hidden="true">→</span>';
+    }
+    if (focus !== false) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      var target = steps[n].querySelector("h1, h2") || steps[n];
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+    saveDraft();
+  }
+
+  document.getElementById("start-btn").addEventListener("click", function () {
+    var d = load(DRAFT_KEY);
+    var start = d && d.step >= 1 && d.step <= TOTAL ? d.step : 1;
+    show(start);
+  });
+  backBtn.addEventListener("click", function () { if (current > 1) show(current - 1); else show(0); });
+  nextBtn.addEventListener("click", function () {
+    if (!validateStep(current)) return;
+    if (!softCheck(current)) return;
+    if (current < TOTAL) show(current + 1); else submit();
+  });
+
+  // ---------- Validation ----------
+  function setError(id, on) {
+    var err = document.getElementById(id + "-error");
+    if (err) err.hidden = !on;
+    var el = document.getElementById(id);
+    if (el) {
+      if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") el.setAttribute("aria-invalid", on ? "true" : "false");
+      var wrap = el.closest(".field, .q");
+      if (wrap) wrap.classList.toggle("has-error", on);
+    }
+  }
+  function clearError(el) {
+    if (!el || !el.name) return;
+    if (/^q1_/.test(el.name)) {
+      var row = document.getElementById("row-" + el.name);
+      if (row) row.classList.remove("row-error");
+      if (!document.querySelector("#q1-grid .row-error")) document.getElementById("q1-error").hidden = true;
+      return;
+    }
+    if (el.name === "quote_permission") { setError("quote_permission-group", false); document.getElementById("quote_permission-error").hidden = true; return; }
+    var note = document.getElementById(el.id + "-note");
+    if (note && el.value.trim()) note.hidden = true;
+    setError(el.id, false);
+  }
+  function normaliseUrl(v) {
+    v = v.trim();
+    if (!v) return "";
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    return v;
+  }
+  function validUrl(v) {
+    try { var u = new URL(v); return /\./.test(u.hostname); } catch (e) { return false; }
+  }
+
+  function validateStep(n) {
+    var firstBad = null;
+    function bad(el) { if (!firstBad) firstBad = el; }
+
+    if (n === 1) {
+      var missing = false;
+      Q1_ROWS.forEach(function (r) {
+        var row = document.getElementById("row-" + r[0]);
+        var ok = !!form.querySelector('input[name="' + r[0] + '"]:checked');
+        row.classList.toggle("row-error", !ok);
+        if (!ok) { missing = true; bad(row); }
+      });
+      document.getElementById("q1-error").hidden = !missing;
+    }
+    if (n === 2) {
+      var q2 = document.getElementById("q2_biggest_shift");
+      var e2 = !q2.value.trim(); setError("q2_biggest_shift", e2); if (e2) bad(q2);
+    }
+    if (n === 4) {
+      var q9 = document.getElementById("q9_advice");
+      var e9 = !q9.value.trim(); setError("q9_advice", e9); if (e9) bad(q9);
+      ["name", "title", "agency"].forEach(function (id) {
+        var el = document.getElementById(id); var e = !el.value.trim(); setError(id, e); if (e) bad(el);
+      });
+      var web = document.getElementById("website");
+      var webBad = !!web.value.trim() && !validUrl(normaliseUrl(web.value));
+      setError("website", webBad); if (webBad) bad(web);
+      var country = document.getElementById("country");
+      var cBad = !country.value; setError("country", cBad); if (cBad) bad(country);
+      var email = document.getElementById("email");
+      var eBad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()); setError("email", eBad); if (eBad) bad(email);
+      var li = document.getElementById("linkedin");
+      var liBad = !!li.value.trim() && !(validUrl(normaliseUrl(li.value)) && /(^|\.)linkedin\.com$/i.test(new URL(normaliseUrl(li.value)).hostname));
+      setError("linkedin", liBad); if (liBad) bad(li);
+      var qp = !!form.querySelector('input[name="quote_permission"]:checked');
+      document.getElementById("quote_permission-error").hidden = qp;
+      document.getElementById("quote_permission-group").classList.toggle("has-error", !qp);
+      if (!qp) bad(form.querySelector('input[name="quote_permission"]'));
+      var consent = document.getElementById("consent");
+      setError("consent", !consent.checked); if (!consent.checked) bad(consent);
+    }
+
+    if (firstBad) {
+      var focusEl = firstBad.matches("input, textarea, select") ? firstBad : firstBad.querySelector("input");
+      firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (focusEl) setTimeout(function () { focusEl.focus({ preventScroll: true }); }, 250);
+      return false;
+    }
+    return true;
+  }
+
+  // Optional textareas: on the first Next with empty ones, show a gentle note; a second Next continues.
+  function softCheck(n) {
+    var empties = Array.prototype.filter.call(steps[n].querySelectorAll("textarea[data-optional]"), function (t) { return !t.value.trim(); });
+    if (!empties.length || softWarned[n]) return true;
+    softWarned[n] = true;
+    empties.forEach(function (t) { document.getElementById(t.id + "-note").hidden = false; });
+    empties[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function () { empties[0].focus({ preventScroll: true }); }, 250);
+    return false;
+  }
+
+  // ---------- Submit ----------
+  function buildPayload() {
+    var d = collect();
+    var payload = {};
+    COLUMNS.forEach(function (c) { payload[c] = d[c] !== undefined ? String(d[c]).trim() : ""; });
+    payload.timestamp = new Date().toISOString();
+    payload.ref = ref;
+    payload.website = normaliseUrl(d.website || "");
+    payload.linkedin = normaliseUrl(d.linkedin || "");
+    payload.user_agent = navigator.userAgent;
+    payload.company_fax = document.getElementById("company_fax").value; // honeypot, dropped server-side if filled
+    return payload;
+  }
+
+  function thankYou() {
+    drop(DRAFT_KEY);
+    show(5);
+    drop(LAST_KEY);
+  }
+
+  function submit() {
+    if (submitting) return;
+    var errBox = document.getElementById("submit-error");
+    errBox.hidden = true;
+
+    // Honeypot filled: pretend success, send nothing.
+    if (document.getElementById("company_fax").value) { thankYou(); return; }
+
+    if (!SHEET_ENDPOINT || SHEET_ENDPOINT.indexOf("PASTE_") === 0) {
+      errBox.textContent = "This form isn't connected yet (SHEET_ENDPOINT is not set). Your answers are saved on this device.";
+      errBox.hidden = false;
+      return;
+    }
+
+    var payload = buildPayload();
+    store(LAST_KEY, payload);
+    submitting = true;
+    nextBtn.disabled = true; backBtn.disabled = true;
+    nextBtn.textContent = "Sending…";
+
+    fetch(SHEET_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      thankYou();
+    }).catch(function () {
+      errBox.textContent = "We couldn't send your answers. Please check your connection and try again. Nothing is lost, your answers are saved on this device.";
+      errBox.hidden = false;
+      nextBtn.innerHTML = "Submit answers";
+    }).finally(function () {
+      submitting = false;
+      nextBtn.disabled = false; backBtn.disabled = false;
+    });
+  }
+
+  show(0, false);
+})();
+</script>
+</body>
+</html>
