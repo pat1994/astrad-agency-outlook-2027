@@ -9,7 +9,7 @@
 <link rel="icon" href="https://astrad.io/wp-content/uploads/2023/10/cropped-base_icon_transparent_background.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
   // Apply the saved theme (or the device setting) before the page draws.
   (function () {
@@ -29,14 +29,23 @@
    - Primary purple   #8063C2  (--e-global-color-primary, buttons)
    - Secondary green  #2FBD92  (--e-global-color-secondary, button hover)
    - Deep purple      #491D8B / #29174D (accents, dark sections)
-   - Headings         #050706, Playfair Display 600 (h1 100px, h2 52px, h3 32px)
-   - Body text        #3C3C3C / #787878, Inter 300–400, 16px, line-height 1.6–1.8
-   - Labels           #222222, Inter 400 16px
+   - Typeface         "Basis Grotesque PRO" on everything visible (checked via
+                      computed styles on the live page): h1 44px/700, h2 38px/700,
+                      h3 22px/700, body 16px/400 line-height 1.6, buttons 16px/700.
+                      (The theme settings name Playfair Display + Inter, but the
+                      page overrides them; Inter only appears in the cookie banner.)
+                      Basis is a commercial font and astrad.io's files send no CORS
+                      header, so it can't be loaded or copied here. Fallback:
+                      Hanken Grotesk (Google Fonts, OFL), the closest free match in
+                      a side-by-side test and the open version of the "HK Grotesk"
+                      ASTRAD already uses for its phone number.
+   - Headings         #050706
+   - Body text        #3C3C3C / #787878
+   - Labels           #222222
    - Light surfaces   #F9F9F9, #F6F6F9, #E8E0FC (lavender tint)
    - Hero gradient    linear-gradient(138.94deg, #FDEEFF 0%, #E2F5FE 100%)
    - Buttons          radius 4px, padding 14px 30px, 16px/700, white text,
-                      font "Basis Grotesque PRO" (commercial, not on Google Fonts
-                      -> fallback: Inter 600)
+                      Basis Grotesque PRO (-> Hanken Grotesk 700)
    - Cards            radius 10px, shadow 0 3px 10px rgba(0,0,0,.08), padding 30–35px
    - Sections         padding 60–70px vertical, content width 1260px
    Accessibility deviation: the site's hover (#2FBD92 with white text) is only
@@ -74,8 +83,8 @@
   --track: rgba(128, 99, 194, .15);
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23491D8B' stroke-width='2'/%3E%3C/svg%3E");
   color-scheme: light;
-  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --heading: "Basis Grotesque PRO", "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --sans: "Basis Grotesque PRO", "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 /* Dark mode: follows the device setting unless the visitor picked a theme with the toggle. */
 @media (prefers-color-scheme: dark) {
@@ -189,11 +198,11 @@ main { padding: 32px 20px 64px; }
 .step[hidden] { display: none; }
 .step:focus { outline: none; }
 
-h1, h2, h3 { font-family: var(--serif); color: var(--ink); font-weight: 600; margin: 0; }
-h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.1; letter-spacing: -.01em; }
-h2 { font-size: clamp(30px, 4.5vw, 40px); line-height: 1.15; }
+h1, h2, h3 { font-family: var(--heading); color: var(--ink); font-weight: 700; margin: 0; }
+h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.15; }
+h2 { font-size: clamp(28px, 4.2vw, 38px); line-height: 1.2; }
 .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
-.lede { font-size: 19px; font-weight: 300; line-height: 1.7; color: var(--text); margin: 22px 0 0; max-width: 60ch; }
+.lede { font-size: 19px; font-weight: 400; line-height: 1.7; color: var(--text); margin: 22px 0 0; max-width: 60ch; }
 .step-intro { color: var(--muted); margin: 10px 0 0; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; list-style: none; padding: 0; margin: 28px 0 0; font-size: 14px; color: var(--muted); }
 .facts li { display: flex; align-items: center; gap: 8px; }
@@ -204,7 +213,7 @@ h2 { font-size: clamp(30px, 4.5vw, 40px); line-height: 1.15; }
 /* Questions */
 .q { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
 .q:first-of-type { margin-top: 32px; }
-.q-title { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--ink); line-height: 1.3; margin: 0; padding: 0; }
+.q-title { font-family: var(--heading); font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.3; margin: 0; padding: 0; }
 .q-num { color: var(--accent); margin-right: 6px; }
 .q-text { margin: 10px 0 0; font-size: 17px; line-height: 1.65; color: var(--label); max-width: 68ch; }
 .badge { display: inline-block; margin-left: 8px; padding: 2px 8px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .02em; vertical-align: middle; border-radius: 99px; background: var(--surface-soft); color: var(--muted); }
@@ -284,7 +293,7 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
 .actions[hidden] { display: none; }
 .actions .spacer { flex: 1; }
 .btn {
-  font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: .01em;
+  font-family: var(--sans); font-size: 16px; font-weight: 700; line-height: 1.2;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 14px 30px; border-radius: var(--radius-btn); border: 2px solid transparent;
   cursor: pointer; text-decoration: none; transition: background .15s, color .15s, border-color .15s;
@@ -317,7 +326,7 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
   .card { padding: 28px 20px; }
   .lede { font-size: 17px; }
   .q { margin-top: 32px; padding-top: 28px; }
-  .q-title { font-size: 21px; }
+  .q-title { font-size: 20px; }
   .q-text { font-size: 16px; }
   .fields { grid-template-columns: 1fr; gap: 18px; }
 
