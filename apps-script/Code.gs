@@ -10,9 +10,11 @@
 var SHEET_NAME = 'Responses';
 var HONEYPOT_FIELD = 'company_fax';
 
-// Column order. The questionnaire sends exactly these keys (plus the honeypot).
+// Default column order, used only to create the header row in an empty sheet.
+// After that, each answer goes into the column whose header matches its key,
+// so you can add, remove or reorder columns in the Sheet without redeploying.
 var HEADERS = [
-  'timestamp', 'ref', 'agency', 'country',
+  'timestamp', 'ref', 'name', 'title', 'agency', 'website', 'country', 'email',
   'quote_permission', 'consent',
   'q1_ctv', 'q1_display', 'q1_dooh', 'q1_audio', 'q1_video', 'q1_linkedin', 'q1_other_social',
   'q1_search', 'q1_ai_ads',
@@ -50,7 +52,9 @@ function doPost(e) {
       sheet.setFrozenRows(1);
       sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
     }
-    var row = HEADERS.map(function (key) {
+    var lastCol = sheet.getLastColumn();
+    var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(function (h) { return String(h).trim(); });
+    var row = headers.map(function (key) {
       var value = key === 'timestamp' && !data.timestamp ? new Date().toISOString() : data[key];
       return clean_(value);
     });
