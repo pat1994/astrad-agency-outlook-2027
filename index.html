@@ -214,7 +214,11 @@ h2 { font-size: clamp(28px, 4.2vw, 38px); line-height: 1.2; }
 .q { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
 .q:first-of-type { margin-top: 32px; }
 .q-title { font-family: var(--heading); font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.3; margin: 0; padding: 0; }
-.q-num { color: var(--accent); margin-right: 6px; }
+.q-label { display: block; font-family: var(--heading); font-size: 20px; font-weight: 600; line-height: 1.45; color: var(--ink); max-width: 64ch; margin: 0; padding: 0; }
+.q-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.q-num { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+.q-meta .badge { margin-left: 0; }
+.q7-hint { margin-top: 6px; }
 .q-text { margin: 10px 0 0; font-size: 17px; line-height: 1.65; color: var(--label); max-width: 68ch; }
 .badge { display: inline-block; margin-left: 8px; padding: 2px 8px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .02em; vertical-align: middle; border-radius: 99px; background: var(--surface-soft); color: var(--muted); }
 .badge.req { background: var(--lavender); color: var(--accent-strong); }
@@ -327,6 +331,7 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
   .lede { font-size: 17px; }
   .q { margin-top: 32px; padding-top: 28px; }
   .q-title { font-size: 20px; }
+  .q-label { font-size: 18px; }
   .q-text { font-size: 16px; }
   .fields { grid-template-columns: 1fr; gap: 18px; }
 
@@ -417,8 +422,7 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
         <p class="eyebrow">Channels</p>
         <h2 id="s1-title">Where the money goes</h2>
         <fieldset class="q" id="q1" data-required-grid="q1">
-          <legend class="q-title"><span class="q-num">Q1.</span>Channels in 2027<span class="badge req">Required</span></legend>
-          <p class="q-text" id="q1-desc">For each channel, pick what best describes your clients' plans for 2027.</p>
+          <legend class="q-label"><span class="q-meta"><span class="q-num">Q1</span><span class="badge req">Required</span></span>For each channel, pick what best describes your clients' plans for 2027.</legend>
           <div class="grid" style="--cols:5" id="q1-grid"></div>
           <p class="error" id="q1-error" hidden>Please pick one option for every channel. The highlighted rows still need an answer.</p>
         </fieldset>
@@ -430,25 +434,22 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
         <h2 id="s2-title">Shifts, hype and tests</h2>
 
         <div class="q">
-          <label class="q-title" for="q2_biggest_shift"><span class="q-num">Q2.</span>The biggest shift<span class="badge req">Required</span></label>
-          <p class="q-text" id="q2-desc">Which channel or tactic gets the biggest budget increase for your clients in 2027? Why, and where is that budget coming from?</p>
-          <textarea id="q2_biggest_shift" name="q2_biggest_shift" required aria-describedby="q2-desc q2-help q2_biggest_shift-error"></textarea>
+          <label class="q-label" for="q2_biggest_shift"><span class="q-meta"><span class="q-num">Q2</span><span class="badge req">Required</span></span>Which channel or tactic gets the biggest budget increase for your clients in 2027? Why, and where is that budget coming from?</label>
+          <textarea id="q2_biggest_shift" name="q2_biggest_shift" required aria-describedby="q2-help q2_biggest_shift-error"></textarea>
           <p class="helper" id="q2-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
           <p class="error" id="q2_biggest_shift-error" hidden>Please share your view here, even a short answer works.</p>
         </div>
 
         <div class="q">
-          <label class="q-title" for="q3_overrated"><span class="q-num">Q3.</span>Overrated<span class="badge">Optional</span></label>
-          <p class="q-text" id="q3-desc">What's overrated right now? Name a specific channel, tactic or trend that everyone talks about but won't get real budget from your clients in 2027.</p>
-          <textarea id="q3_overrated" name="q3_overrated" data-optional aria-describedby="q3-desc q3-help q3_overrated-note"></textarea>
+          <label class="q-label" for="q3_overrated"><span class="q-meta"><span class="q-num">Q3</span><span class="badge">Optional</span></span>What's overrated right now? Name a specific channel, tactic or trend that everyone talks about but won't get real budget from your clients in 2027.</label>
+          <textarea id="q3_overrated" name="q3_overrated" data-optional aria-describedby="q3-help q3_overrated-note"></textarea>
           <p class="helper" id="q3-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
           <p class="soft-note" id="q3_overrated-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
         </div>
 
         <div class="q">
-          <label class="q-title" for="q4_testing"><span class="q-num">Q4.</span>Testing<span class="badge">Optional</span></label>
-          <p class="q-text" id="q4-desc">Apart from channels, what's one thing you'll test in 2027 (a format, tactic or tool), and what would make it a success?</p>
-          <textarea id="q4_testing" name="q4_testing" data-optional aria-describedby="q4-desc q4-help q4_testing-note"></textarea>
+          <label class="q-label" for="q4_testing"><span class="q-meta"><span class="q-num">Q4</span><span class="badge">Optional</span></span>Apart from channels, what's one thing you'll test in 2027 (a format, tactic or tool), and what would make it a success?</label>
+          <textarea id="q4_testing" name="q4_testing" data-optional aria-describedby="q4-help q4_testing-note"></textarea>
           <p class="helper" id="q4-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
           <p class="soft-note" id="q4_testing-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
         </div>
@@ -460,31 +461,28 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
         <h2 id="s3-title">AI, clients and measurement</h2>
 
         <div class="q">
-          <label class="q-title" for="q5_ai"><span class="q-num">Q5.</span>AI<span class="badge">Optional</span></label>
-          <p class="q-text" id="q5-desc">How has AI changed how your agency plans, buys or reports paid media this year? Give one concrete example, and tell us what you stopped doing because of it.</p>
-          <textarea id="q5_ai" name="q5_ai" data-optional aria-describedby="q5-desc q5-help q5_ai-note"></textarea>
+          <label class="q-label" for="q5_ai"><span class="q-meta"><span class="q-num">Q5</span><span class="badge">Optional</span></span>How has AI changed how your agency plans, buys or reports paid media this year? Give one concrete example, and tell us what you stopped doing because of it.</label>
+          <textarea id="q5_ai" name="q5_ai" data-optional aria-describedby="q5-help q5_ai-note"></textarea>
           <p class="helper" id="q5-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
           <p class="soft-note" id="q5_ai-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
         </div>
 
         <div class="q">
-          <label class="q-title" for="q6_client_asks"><span class="q-num">Q6.</span>Client asks<span class="badge">Optional</span></label>
-          <p class="q-text" id="q6-desc">What are clients asking you for now that they didn't ask for 12 months ago?</p>
-          <textarea id="q6_client_asks" name="q6_client_asks" data-optional aria-describedby="q6-desc q6-help q6_client_asks-note"></textarea>
+          <label class="q-label" for="q6_client_asks"><span class="q-meta"><span class="q-num">Q6</span><span class="badge">Optional</span></span>What are clients asking you for now that they didn't ask for 12 months ago?</label>
+          <textarea id="q6_client_asks" name="q6_client_asks" data-optional aria-describedby="q6-help q6_client_asks-note"></textarea>
           <p class="helper" id="q6-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
           <p class="soft-note" id="q6_client_asks-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
         </div>
 
         <fieldset class="q" id="q7">
-          <legend class="q-title"><span class="q-num">Q7.</span>Agree or disagree?<span class="badge">Optional</span></legend>
-          <p class="q-text">One choice per statement.</p>
+          <legend class="q-label"><span class="q-meta"><span class="q-num">Q7</span><span class="badge">Optional</span></span>Agree or disagree?</legend>
+          <p class="helper q7-hint">One choice per statement.</p>
           <div class="grid" style="--cols:5;--label-fr:2.6fr" id="q7-grid"></div>
         </fieldset>
 
         <div class="q">
-          <label class="q-title" for="q8_attribution"><span class="q-num">Q8.</span>Attribution<span class="badge">Optional</span></label>
-          <p class="q-text" id="q8-desc">Which channel in your clients' mix gets less credit than it deserves because of how results are measured today, and how do you make the case for it to clients?</p>
-          <textarea id="q8_attribution" name="q8_attribution" data-optional aria-describedby="q8-desc q8-help q8_attribution-note"></textarea>
+          <label class="q-label" for="q8_attribution"><span class="q-meta"><span class="q-num">Q8</span><span class="badge">Optional</span></span>Which channel in your clients' mix gets less credit than it deserves because of how results are measured today, and how do you make the case for it to clients?</label>
+          <textarea id="q8_attribution" name="q8_attribution" data-optional aria-describedby="q8-help q8_attribution-note"></textarea>
           <p class="helper" id="q8-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
           <p class="soft-note" id="q8_attribution-note" hidden>Even one sentence helps. You can also skip this and click Next again.</p>
         </div>
@@ -496,9 +494,8 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
         <h2 id="s4-title">One last thought</h2>
 
         <div class="q">
-          <label class="q-title" for="q9_advice"><span class="q-num">Q9.</span>Advice<span class="badge req">Required</span></label>
-          <p class="q-text" id="q9-desc">What's one piece of advice you'd give a marketer planning their 2027 paid media budget?</p>
-          <textarea id="q9_advice" name="q9_advice" required aria-describedby="q9-desc q9-help q9_advice-error"></textarea>
+          <label class="q-label" for="q9_advice"><span class="q-meta"><span class="q-num">Q9</span><span class="badge req">Required</span></span>What's one piece of advice you'd give a marketer planning their 2027 paid media budget?</label>
+          <textarea id="q9_advice" name="q9_advice" required aria-describedby="q9-help q9_advice-error"></textarea>
           <p class="helper" id="q9-help">2–4 sentences is plenty. Concrete examples make the best quotes.</p>
           <p class="error" id="q9_advice-error" hidden>Please share one piece of advice.</p>
         </div>
