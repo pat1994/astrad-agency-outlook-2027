@@ -14,7 +14,7 @@ var HONEYPOT_FIELD = 'company_fax';
 // After that, each answer goes into the column whose header matches its key,
 // so you can add, remove or reorder columns in the Sheet without redeploying.
 var HEADERS = [
-  'timestamp', 'ref', 'name', 'title', 'agency', 'website', 'country', 'email',
+  'timestamp', 'ref', 'name', 'title', 'website', 'country', 'email',
   'quote_permission', 'consent',
   'q1_ctv', 'q1_display', 'q1_dooh', 'q1_audio', 'q1_video', 'q1_linkedin', 'q1_other_social',
   'q1_search', 'q1_ai_ads',

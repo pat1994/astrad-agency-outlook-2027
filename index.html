@@ -515,14 +515,9 @@ select { appearance: none; background-image: var(--select-arrow); background-rep
               <p class="error" id="title-error" hidden>Please enter your job title.</p>
             </div>
             <div class="field">
-              <label for="agency">Agency name</label>
-              <input type="text" id="agency" name="agency" autocomplete="organization" required aria-describedby="agency-error">
-              <p class="error" id="agency-error" hidden>Please enter your agency's name.</p>
-            </div>
-            <div class="field">
-              <label for="website">Agency website <span class="opt-tag">(optional)</span></label>
-              <input type="url" id="website" name="website" autocomplete="url" inputmode="url" placeholder="agency.com" aria-describedby="website-error">
-              <p class="error" id="website-error" hidden>That doesn't look like a web address, e.g. agency.com</p>
+              <label for="website">Agency website</label>
+              <input type="url" id="website" name="website" autocomplete="url" inputmode="url" placeholder="agency.com" required aria-describedby="website-error">
+              <p class="error" id="website-error" hidden>Please enter your agency's web address, e.g. agency.com</p>
             </div>
             <div class="field">
               <label for="country">Country</label>
@@ -619,7 +614,7 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzRlrhyg5EQASBN0
     "Slovakia", "Slovenia", "Spain", "Sweden", "Ukraine", "United Kingdom"];
 
   // Column order of the Google Sheet. Payload keys match these exactly.
-  var COLUMNS = ["timestamp", "ref", "name", "title", "agency", "website", "country", "email",
+  var COLUMNS = ["timestamp", "ref", "name", "title", "website", "country", "email",
     "quote_permission", "consent", "q1_ctv", "q1_display", "q1_dooh", "q1_audio", "q1_video", "q1_linkedin",
     "q1_other_social", "q1_search", "q1_ai_ads", "q2_biggest_shift", "q3_overrated", "q4_testing", "q5_ai",
     "q6_client_asks", "q7a_ctv_performance", "q7b_walled_gardens", "q7c_ai_headcount", "q7d_platform_fees",
@@ -860,11 +855,11 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzRlrhyg5EQASBN0
     if (n === 4) {
       var q9 = document.getElementById("q9_advice");
       var e9 = !q9.value.trim(); setError("q9_advice", e9); if (e9) bad(q9);
-      ["name", "title", "agency"].forEach(function (id) {
+      ["name", "title"].forEach(function (id) {
         var el = document.getElementById(id); var e = !el.value.trim(); setError(id, e); if (e) bad(el);
       });
       var web = document.getElementById("website");
-      var webBad = !!web.value.trim() && !validUrl(normaliseUrl(web.value));
+      var webBad = !validUrl(normaliseUrl(web.value));
       setError("website", webBad); if (webBad) bad(web);
       var country = document.getElementById("country");
       var cBad = !country.value; setError("country", cBad); if (cBad) bad(country);
